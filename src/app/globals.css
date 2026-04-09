@@ -1,26 +1,126 @@
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
+@theme {
+  /* Brand-tinted palette — all hues orbit 109 (lime-yellow) */
+  --color-primary: oklch(0.93 0.19 109);
+  --color-primary-hover: oklch(0.86 0.17 109);
+  --color-primary-muted: oklch(0.93 0.06 109);
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --color-ink: oklch(0.15 0.015 109);
+  --color-ink-muted: oklch(0.45 0.012 109);
+  --color-ink-subtle: oklch(0.62 0.008 109);
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-surface: oklch(0.99 0.003 109);
+  --color-surface-raised: oklch(0.965 0.008 109);
+  --color-surface-warm: oklch(0.97 0.015 109);
+  --color-surface-strong: oklch(0.17 0.015 109);
+
+  --color-border: oklch(0.92 0.006 109);
+
+  --font-display: 'Lexend', system-ui, sans-serif;
+  --font-body: 'Figtree', system-ui, sans-serif;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body);
+  background: var(--color-surface);
+  color: var(--color-ink);
+}
+
+h1, h2, h3 {
+  font-family: var(--font-display);
+  text-wrap: balance;
+}
+
+input, textarea, select { font-size: 16px; }
+button, a, input { touch-action: manipulation; }
+
+/* ---------- Marquee ---------- */
+.marquee-track { will-change: transform; }
+
+@keyframes marqueeScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-33.333%); }
+}
+@keyframes marqueeScrollReverse {
+  from { transform: translateX(-33.333%); }
+  to { transform: translateX(0); }
+}
+
+/* ---------- Entrance ---------- */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes float {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulseSoft {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.6; }
+}
+
+/* Expo-out easing for natural deceleration */
+.animate-fadeInUp {
+  animation: fadeInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+  opacity: 0;
+}
+.animate-float { animation: float 4s cubic-bezier(0.37, 0, 0.63, 1) infinite; }
+.animate-pulse-soft { animation: pulseSoft 2s ease-in-out infinite; }
+
+.animation-delay-100 { animation-delay: 0.1s; }
+.animation-delay-200 { animation-delay: 0.2s; }
+.animation-delay-300 { animation-delay: 0.3s; }
+.animation-delay-400 { animation-delay: 0.4s; }
+.animation-delay-500 { animation-delay: 0.5s; }
+
+/* ---------- Phone mockup ---------- */
+.device-frame {
+  position: relative;
+  background: oklch(0.15 0.015 109);
+  border-radius: 3rem;
+  padding: 10px;
+  box-shadow:
+    0 0 0 1px oklch(0.25 0.01 109),
+    0 24px 48px oklch(0.15 0.01 109 / 0.3);
+}
+.device-screen {
+  background: var(--color-surface);
+  border-radius: 2.5rem;
+  overflow: hidden;
+  position: relative;
+}
+.device-notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 72px;
+  height: 22px;
+  background: oklch(0.15 0.015 109);
+  border-radius: 0 0 0.875rem 0.875rem;
+  z-index: 10;
+}
+
+/* ---------- Scroll snap ---------- */
+.snap-scroll-x {
+  scroll-snap-type: x mandatory;
+  -webkit-overflow-scrolling: touch;
+}
+.snap-scroll-x > * { scroll-snap-align: start; }
+
+/* ---------- Legal prose ---------- */
+.legal-prose { max-width: 65ch; margin: 0 auto; }
+.legal-prose h1 { font-size: 2rem; font-weight: 900; margin-bottom: 0.5rem; }
+.legal-prose h2 { font-size: 1.25rem; font-weight: 700; margin-top: 2rem; margin-bottom: 0.5rem; }
+.legal-prose p { line-height: 1.75; margin-bottom: 1rem; color: var(--color-ink-muted); }
+.legal-prose a { text-decoration: underline; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
 }
